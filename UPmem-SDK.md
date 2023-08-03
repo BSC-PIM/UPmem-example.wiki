@@ -1,6 +1,6 @@
 ---
 **ℹ️**
-You can check the journal of the same page [here](https://pear-alphabet-f00.notion.site/What-is-UPmem-e31395785624447686f0d14a438a2c0d?pvs=4)
+You can check the journal of the same page [here](https://pear-alphabet-f00.notion.site/UPmem-SDK-db019215733347788a88d62c0a15cb60?pvs=4)
 
 ---
 
