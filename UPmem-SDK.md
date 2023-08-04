@@ -96,7 +96,7 @@ env | grep UPMEM_HOME # copy the output
 
 ```bash
 # open bashrc with nano
-sudo nano ~/.bashrc
+nano ~/.bashrc
 ```
 
 1. replace the `$$` with your clipboard `ctrl+ shift + v` and add this to the end of the file.
