@@ -1,5 +1,11 @@
 
 ---
+**ℹ️**
+You can check the journal of the same page [here](https://pear-alphabet-f00.notion.site/Editors-Setup-2a78519fc05746cc81c65ce835b5f447?pvs=4)
+
+---
+
+---
 
 ⚠️ The following setup will not work if the UPmem variables are not set on your system.
 
