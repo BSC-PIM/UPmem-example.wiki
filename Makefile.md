@@ -1,3 +1,10 @@
+---
+**ℹ️**
+You can check the journal of the same page [here](https://pear-alphabet-f00.notion.site/Makefile-4b89d5acbbf7421cb791947ca7f31630?pvs=4)
+
+---
+
+
 ### Step By Step Explanation
 
 The compilers that are used by host files and dpu files, are different. The host app can be compiled using `gcc`, or `Clang` compiler. However, the dpu files are compiled by a extend version of `LLVM` compiler. Check UPmem github for more info.
