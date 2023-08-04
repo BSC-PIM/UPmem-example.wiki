@@ -80,14 +80,16 @@ fi
 
 As you can see, the environment variables are set by using the `export` command. What `export` does is add these variables to the `process` that runs the source command. Therefore, the `PATH` and other variables do not change in other `processes`. For example, if you open another terminal and try to use the SDK commands, an error will occur.
 
-One solution for this is to create a shortcut command that can be used for the process that uses the SDK. The following steps are provided to create a shortcut for the sourcing process and also add an environment variable that can be used to configure the editors.
+The problem can be fixed by exporting the variable in `~/.bashrc`(non-login) or `~/.profile`.
 
-1. Add the `UPMEM_HOME` to your ~/.bashrc
+The following setup is for non-login interactive shells.
 
-******************************After sourcing the upmem_env.sh,****************************** run this command in the same terminal and copy the output of it.
+1. Add the `UPMEM_HOME` to your `~/.bashrc`.
+
+******************************After sourcing the `upmem_env.sh`,** run this command in the same terminal and copy the output of it.
 
 ```bash
-env | grep "UPMEM_HOME" # copy the output
+env | grep UPMEM_HOME # copy the output
 ```
 
  2. then open a text editor. I use `nano` because it is per-installed and do not need any extra installation.
@@ -101,10 +103,17 @@ sudo nano ~/.bashrc
 
 ```bash
 export $$ # here is my version as an example: 
-					# export UPMEM_HOME ~/upmem-2023.0.0-Linux-x86
+					# export UPMEM_HOME /home/me/upmem-2023.0.0-Linux-x86
+```
 
-# add shortcut for sourcing
-alias sup=source ${UPMEM_HOME}/upmem_env.sh simulator 
+after exporting the `UPMEM_HOME` copy the following commands below it.
+
+```bash
+export LD_LIBRARY_PATH="${UPMEM_HOME}/lib${LD_LIBRARY_PATH+:$LD_LIBRARY_PATH}"
+export PATH="${UPMEM_HOME}/bin:${PATH}"
+PYTHON_RELATIVE_PATH=lib/python3/dist-packages
+export PYTHONPATH="${UPMEM_HOME}/${PYTHON_RELATIVE_PATH}${PYTHONPATH+:$PYTHONPATH}"
+export UPMEM_PROFILE_BASE=backend="simulator"
 ```
 
 close the nano editor using `ctrl + X` and press `Yes` to update the `.bashrc` and source the `.bashrc` or restart your system.
@@ -112,4 +121,7 @@ close the nano editor using `ctrl + X` and press `Yes` to update the `.bashrc` a
 ```bash
 # source 
 source ./bashrc
+# test 
+printenv | grep -e LD -e UPMEM
+
 ```
