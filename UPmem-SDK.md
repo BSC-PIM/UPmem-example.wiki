@@ -86,7 +86,7 @@ The following setup is for non-login interactive shells.
 
 1. Add the `UPMEM_HOME` to your `~/.bashrc`.
 
-******************************After sourcing the `upmem_env.sh`,** run this command in the same terminal and copy the output of it.
+After sourcing the `upmem_env.sh`, run this command in the same terminal and copy the output of it.
 
 ```bash
 env | grep UPMEM_HOME # copy the output
