@@ -1,12 +1,12 @@
-# Makefile
+## Makefile
 
-## Step By Step Explanation
+### Step By Step Explanation
 
 The compilers that are used by host files and dpu files, are different. The host app can be compiled using `gcc`, or `Clang` compiler. However, the dpu files are compiled by a extend version of `LLVM` compiler. Check UPmem github for more info.
 
 In this page we are going to create a simple `Makefile` that can be usable for varieties of dpu/host apps. 
 
-### Program Structure
+#### Program Structure
 
 The basic structure of UPmem apps, looks like this:
 
@@ -24,7 +24,7 @@ App
 
    └────── common.h
 
-### Variable Definition
+#### Variable Definition
 
 The following lines are for finding each directory files and setting dpu and tasklets number. 
 
@@ -67,7 +67,7 @@ DPU_FLAGS := ${COMMON_FLAGS} -O3 -DNR_TASKLETS=${NR_TASKLETS}
 HOST_FLAGS := ${COMMON_FLAGS} `dpu-pkg-config --cflags --libs dpu` -DNR_TASKLETS=${NR_TASKLETS} -DNR_DPUS=${NR_DPUS}
 ```
 
-### Rules
+#### Rules
 
 Here are the basic `rules`:
 
@@ -101,7 +101,7 @@ test: ${HOST_TARGET} ${DPU_TARGET}
 	./${HOST_TARGET}
 ```
 
-## Makefile Template
+### Makefile Template
 
 Complete version of template:
 
