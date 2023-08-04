@@ -1,5 +1,3 @@
-## Makefile
-
 ### Step By Step Explanation
 
 The compilers that are used by host files and dpu files, are different. The host app can be compiled using `gcc`, or `Clang` compiler. However, the dpu files are compiled by a extend version of `LLVM` compiler. Check UPmem github for more info.
